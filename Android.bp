@@ -109,16 +109,17 @@ cc_prebuilt_library_shared {
     },
     target: {
         android_arm: {
+            enabled: false,
             srcs: [
                 "proprietary/vendor/lib/libagm.so",
             ],
             shared_libs: [
-                "libar-gsl",
+                "sheng_ar_gsl32",
                 "liblog",
                 "libcutils",
-                "liblx-osal",
+                "sheng_lx_osal32",
                 "libaudioroute",
-                "libats",
+                "sheng_ats32",
                 "libxlog",
                 "libmisight",
                 "libtinyalsa",
@@ -205,11 +206,12 @@ cc_prebuilt_library_shared {
     },
     target: {
         android_arm: {
+            enabled: false,
             srcs: [
                 "proprietary/vendor/lib/libar-acdb.so",
             ],
             shared_libs: [
-                "liblx-osal",
+                "sheng_lx_osal32",
                 "libc++",
                 "libc",
                 "libm",
@@ -242,11 +244,12 @@ cc_prebuilt_library_shared {
     },
     target: {
         android_arm: {
+            enabled: false,
             srcs: [
                 "proprietary/vendor/lib/libar-gpr.so",
             ],
             shared_libs: [
-                "liblx-osal",
+                "sheng_lx_osal32",
                 "libcutils",
                 "liblog",
                 "libc++",
@@ -285,14 +288,15 @@ cc_prebuilt_library_shared {
     },
     target: {
         android_arm: {
+            enabled: false,
             srcs: [
                 "proprietary/vendor/lib/libar-gsl.so",
             ],
             shared_libs: [
-                "liblx-osal",
-                "libar-acdb",
-                "liblx-ar_util",
-                "libar-gpr",
+                "sheng_lx_osal32",
+                "sheng_ar_acdb32",
+                "sheng_lx_ar_util32",
+                "sheng_ar_gpr32",
                 "libc++",
                 "libc",
                 "libm",
@@ -328,16 +332,17 @@ cc_prebuilt_library_shared {
     },
     target: {
         android_arm: {
+            enabled: false,
             srcs: [
                 "proprietary/vendor/lib/libats.so",
             ],
             shared_libs: [
-                "liblx-osal",
+                "sheng_lx_osal32",
                 "libutils",
                 "libcutils",
                 "libdiag",
-                "libar-gsl",
-                "libar-acdb",
+                "sheng_ar_gsl32",
+                "sheng_ar_acdb32",
                 "libc++",
                 "libc",
                 "libm",
@@ -708,7 +713,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libcutils",
                 "libaudioutils",
-                "libshgdolby_foundation",
+                "libsheng_audio_vndk33",
                 "libc++",
                 "libc",
                 "libm",
@@ -737,7 +742,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "libc++",
@@ -1019,12 +1024,13 @@ cc_prebuilt_library_shared {
     },
     target: {
         android_arm: {
+            enabled: false,
             srcs: [
                 "proprietary/vendor/lib/liblx-ar_util.so",
             ],
             shared_libs: [
                 "liblog",
-                "liblx-osal",
+                "sheng_lx_osal32",
                 "libxlog",
                 "libmisight",
                 "libc++",
@@ -1062,6 +1068,7 @@ cc_prebuilt_library_shared {
     },
     target: {
         android_arm: {
+            enabled: false,
             srcs: [
                 "proprietary/vendor/lib/liblx-osal.so",
             ],
@@ -1178,7 +1185,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libxml2",
                 "libc++",
@@ -2219,7 +2226,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libcutils",
                 "libaudioutils",
-                "libshgdolby_foundation",
+                "libsheng_audio_vndk33",
                 "libdlbpreg",
                 "vendor.dolby.hardware.dms@2.0",
                 "libc++",
@@ -2277,7 +2284,7 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "libdlbpreg",
                 "vendor.dolby.hardware.dms@2.0",
-                "libshgdolby_foundation",
+                "libsheng_audio_vndk33",
                 "libc++",
                 "libc",
                 "libm",
@@ -2562,94 +2569,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libbinder_ndk",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.xiaomi.sensor.citsensorservice@1.1",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/vendor.xiaomi.sensor.citsensorservice@1.1.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.xiaomi.sensor.citsensorservice@1.1.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.xiaomi.sensor.citsensorservice@2.0",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/vendor.xiaomi.sensor.citsensorservice@2.0.so",
-            ],
-            shared_libs: [
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.xiaomi.sensor.citsensorservice@2.0.so",
-            ],
-            shared_libs: [
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -5937,7 +5856,7 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libutils",
                 "libcutils",
-                "libshgdolby_foundation",
+                "libsheng_audio_vndk33",
                 "liblog",
                 "libxml2",
                 "libcrypto",
@@ -7427,92 +7346,6 @@ cc_prebuilt_library_shared {
                 "libandroid_net",
                 "libcrypto",
                 "libssl",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libperfconfig",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libperfconfig.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "liblog",
-                "libcutils",
-                "libxml2",
-                "libqti-util",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libperfgluelayer",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libperfgluelayer.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "liblog",
-                "libcutils",
-                "libqti-perfd-client",
-                "libperfconfig",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libperfioctl",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libperfioctl.so",
-            ],
-            shared_libs: [
-                "libdrm",
-                "libutils",
-                "liblog",
-                "libcutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -9029,78 +8862,6 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libqsocket.so",
             ],
             shared_libs: [
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libqti-perfd-client",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libqti-perfd-client.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libutils",
-                "liblog",
-                "vendor.qti.hardware.perf@2.2",
-                "vendor.qti.hardware.perf@2.3",
-                "libhidlbase",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libqti-perfd",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libqti-perfd.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libxml2",
-                "libqti-util",
-                "libhidlbase",
-                "vendor.qti.hardware.perf@2.3",
-                "libbase",
-                "libthermalclient",
-                "libqti-perfd-client",
-                "libperfconfig",
-                "libperfgluelayer",
-                "libdisplayconfig.qti",
-                "libperfioctl",
-                "vendor.qti.memory.pasrmanager@1.1",
-                "libutils",
-                "libutilscallstack",
-                "libcrypto",
-                "libssl",
                 "libc++",
                 "libc",
                 "libm",
@@ -15490,7 +15251,7 @@ cc_prebuilt_library_shared {
                 "libxml2",
                 "libdrm",
                 "libstagefright_foundation",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "android.frameworks.sensorservice@1.0",
                 "libtinyxml2",
@@ -15616,7 +15377,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhwbinder",
                 "libcutils",
                 "vendor.xiaomi.hardware.fx.tunnel@1.0",
@@ -15670,7 +15431,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libutils",
                 "liblog",
                 "libxml2",
@@ -15708,92 +15469,6 @@ cc_prebuilt_library_shared {
                 "android.hardware.sensors@2.0",
                 "libmisight",
                 "libjsoncpp",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    relative_install_path: "hw",
-    prefer: true,
-    device_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.xiaomi.sensor.citsensorservice@2.0-impl",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/odm/lib/hw/vendor.xiaomi.sensor.citsensorservice@2.0-impl.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "libhidltransport",
-                "libutils",
-                "liblog",
-                "libcutils",
-                "libhardware",
-                "libbase",
-                "libssccalapi@2.0",
-                "libsnsapi",
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "vendor.xiaomi.sensor.citsensorservice@2.0",
-                "android.frameworks.sensorservice@1.0",
-                "android.hardware.graphics.allocator@4.0",
-                "android.hardware.graphics.mapper@4.0",
-                "android.hardware.graphics.common@1.2",
-                "vendor.display.config@2.0",
-                "libqdutils",
-                "vendor.qti.hardware.display.composer@3.0",
-                "vendor.qti.hardware.display.allocator@4.0",
-                "vendor.qti.hardware.display.mapper@4.0",
-                "vendor.qti.hardware.display.mapperextensions@1.1",
-                "libdisplayconfig.qti",
-                "libtinyxml2",
-                "libjsoncpp",
-                "libmisight",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/odm/lib64/hw/vendor.xiaomi.sensor.citsensorservice@2.0-impl.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "libhidltransport",
-                "libutils",
-                "liblog",
-                "libcutils",
-                "libhardware",
-                "libbase",
-                "libssccalapi@2.0",
-                "libsnsapi",
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "vendor.xiaomi.sensor.citsensorservice@2.0",
-                "android.frameworks.sensorservice@1.0",
-                "android.hardware.graphics.allocator@4.0",
-                "android.hardware.graphics.mapper@4.0",
-                "android.hardware.graphics.common@1.2",
-                "vendor.display.config@2.0",
-                "libqdutils",
-                "vendor.qti.hardware.display.composer@3.0",
-                "vendor.qti.hardware.display.allocator@4.0",
-                "vendor.qti.hardware.display.mapper@4.0",
-                "vendor.qti.hardware.display.mapperextensions@1.1",
-                "libdisplayconfig.qti",
-                "libtinyxml2",
-                "libjsoncpp",
-                "libmisight",
                 "libc++",
                 "libc",
                 "libm",
@@ -15930,7 +15605,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiSensorCtrl",
                 "libmiXmlParser",
@@ -16111,55 +15786,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libclient2slpi.notifier",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/odm/lib/libclient2slpi.notifier.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libhidlbase",
-                "libhardware",
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "vendor.xiaomi.sensor.citsensorservice@2.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/odm/lib64/libclient2slpi.notifier.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libhidlbase",
-                "libhardware",
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "vendor.xiaomi.sensor.citsensorservice@2.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    device_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libcolortempmode",
     owner: "xiaomi",
     strip: {
@@ -16175,7 +15801,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "android.frameworks.sensorservice@1.0",
@@ -16225,8 +15851,8 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libtinyalsa",
                 "libagmmixer",
-                "audio.primary.kalama",
-                "libagm",
+                "sheng_audio_primary_kalama32",
+                "sheng_agm32",
                 "libc++",
                 "libc",
                 "libm",
@@ -16354,7 +15980,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiSensorCtrl",
                 "libmiXmlParser",
@@ -16409,7 +16035,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "android.frameworks.sensorservice@1.0",
@@ -16460,7 +16086,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "libdisplayconfig.qti",
@@ -16513,7 +16139,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiSensorCtrl",
                 "libmiXmlParser",
@@ -16566,7 +16192,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiSensorCtrl",
                 "libmiXmlParser",
@@ -16622,7 +16248,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libQSEEComAPI",
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libmisight",
                 "libc++",
                 "libc",
@@ -16672,7 +16298,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "android.frameworks.sensorservice@1.0",
@@ -16794,7 +16420,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "android.frameworks.sensorservice@1.0",
                 "libc++",
@@ -16844,7 +16470,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libxml2",
                 "libc++",
@@ -16893,7 +16519,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "libmi-stc-HW-modulate",
@@ -17039,7 +16665,7 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libhidlbase",
                 "libQSEEComAPI",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libc++",
                 "libc",
                 "libm",
@@ -17091,7 +16717,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libQSEEComAPI",
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libcamera2ndk_vendor",
                 "libcamera_metadata",
                 "libmediandk",
@@ -17168,7 +16794,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libQSEEComAPI",
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libc++",
                 "libc",
                 "libm",
@@ -17220,7 +16846,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libQSEEComAPI",
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libmisight",
                 "libc++",
                 "libc",
@@ -17277,7 +16903,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libcutils",
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libQSEEComAPI",
                 "libmlipay",
                 "vendor.xiaomi.hardware.mlipay@1.0",
@@ -17340,7 +16966,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "android.frameworks.sensorservice@1.0",
@@ -17432,7 +17058,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "android.frameworks.sensorservice@1.0",
@@ -17483,7 +17109,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiSensorCtrl",
                 "libmiXmlParser",
@@ -17510,55 +17136,6 @@ cc_prebuilt_library_shared {
                 "libmiXmlParser",
                 "android.frameworks.sensorservice@1.0",
                 "libmi-stc-HW-modulate",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    device_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libsensor_cal@2.0",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/odm/lib/libsensor_cal@2.0.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libhardware",
-                "libutils",
-                "libcutils",
-                "libhidlbase",
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "vendor.xiaomi.sensor.citsensorservice@2.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/odm/lib64/libsensor_cal@2.0.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libhardware",
-                "libutils",
-                "libcutils",
-                "libhidlbase",
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "vendor.xiaomi.sensor.citsensorservice@2.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -17622,7 +17199,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiSensorCtrl",
                 "libmiXmlParser",
@@ -17664,75 +17241,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libssccalapi@2.0",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/odm/lib/libssccalapi@2.0.so",
-            ],
-            shared_libs: [
-                "libprotobuf-cpp-lite-3.9.1-vendorcompat",
-                "liblog",
-                "libsnsapi",
-                "libsensorslog",
-                "libssc",
-                "libutils",
-                "libcutils",
-                "libhardware",
-                "libhidltransport",
-                "libhidlbase",
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "vendor.xiaomi.sensor.citsensorservice@2.0",
-                "android.hardware.sensors@2.0",
-                "android.hardware.sensors@2.0-ScopedWakelock",
-                "android.frameworks.sensorservice@1.0",
-                "libjsoncpp",
-                "libmisight",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/odm/lib64/libssccalapi@2.0.so",
-            ],
-            shared_libs: [
-                "libprotobuf-cpp-lite-3.9.1-vendorcompat",
-                "liblog",
-                "libsnsapi",
-                "libsensorslog",
-                "libssc",
-                "libutils",
-                "libcutils",
-                "libhardware",
-                "libhidltransport",
-                "libhidlbase",
-                "vendor.xiaomi.sensor.citsensorservice@1.1",
-                "vendor.xiaomi.sensor.citsensorservice@2.0",
-                "android.hardware.sensors@2.0",
-                "android.hardware.sensors@2.0-ScopedWakelock",
-                "android.frameworks.sensorservice@1.0",
-                "libjsoncpp",
-                "libmisight",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    device_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libteeclientjni",
     owner: "xiaomi",
     strip: {
@@ -17751,7 +17259,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libQSEEComAPI",
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libmlipay",
                 "libc++",
                 "libc",
@@ -17810,7 +17318,7 @@ cc_prebuilt_library_shared {
                 "libQSEEComAPI",
                 "libhardware",
                 "libhidlbase",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhwbinder",
                 "libmisight",
                 "libc++",
@@ -17868,7 +17376,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiSensorCtrl",
                 "libmiXmlParser",
@@ -17925,7 +17433,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libbinder",
-                "libhidltransport",
+                "sheng_hidltransport32",
                 "libhidlbase",
                 "libmiXmlParser",
                 "android.frameworks.sensorservice@1.0",
@@ -29510,15 +29018,6 @@ prebuilt_etc_xml {
 }
 
 prebuilt_etc_xml {
-    name: "vendor.qti.hardware.perf.xml",
-    owner: "xiaomi",
-    src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.perf.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
     name: "vendor.qti.hardware.power.powermodule.xml",
     owner: "xiaomi",
     src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml",
@@ -30111,36 +29610,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "android.hardware.gatekeeper@1.0-service-qti",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti",
-            ],
-            shared_libs: [
-                "android.hardware.gatekeeper@1.0",
-                "libhardware",
-                "libhidlbase",
-                "libutils",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "android.hardware.identity-service-qti",
     owner: "xiaomi",
     target: {
@@ -30541,45 +30010,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "vendor.qti.hardware.perf-hal-service",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/vendor.qti.hardware.perf-hal-service",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "libbase",
-                "libutils",
-                "libhardware_legacy",
-                "libhardware",
-                "libhidlbase",
-                "vendor.qti.hardware.perf@2.0",
-                "vendor.qti.hardware.perf@2.1",
-                "vendor.qti.hardware.perf@2.2",
-                "vendor.qti.hardware.perf@2.3",
-                "libperfconfig",
-                "libperfgluelayer",
-                "libqti-perfd-client",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "vendor.qti.hardware.qseecom@1.0-service",
     owner: "xiaomi",
     target: {
@@ -30888,34 +30318,6 @@ cc_prebuilt_binary {
                 "liblog",
                 "libvmmem",
                 "libQSEEComAPI",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "mi_thermald",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/mi_thermald",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libcrypto",
-                "libssl",
                 "libc++",
                 "libc",
                 "libm",
@@ -31630,35 +31032,6 @@ cc_prebuilt_binary {
                 "libqsocket",
                 "libqrtr",
                 "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "thermal-engine-v2",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/thermal-engine-v2",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libqmi_common_so",
-                "libqmi_cci",
-                "libnl",
                 "libc++",
                 "libc",
                 "libm",
